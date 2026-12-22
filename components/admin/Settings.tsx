@@ -23,7 +23,7 @@ export default function Settings({ settings }: { settings: Record<string, string
       {ok && <div className="toast">{ok}</div>}
       <div className="card">
         <h3>Vanlige åpningstider</h3>
-        <p className="muted" style={{ fontSize: ".92rem" }}>Kunder kan bare booke innenfor disse tidene. For fridager og ferie bruker du <b>Kalender</b>.</p>
+        <p className="muted" style={{ fontSize: ".92rem" }}>Har du ikke faste tider? Sett alle dager til <b>Stengt</b>, og åpne tidene du vil ha i <b>Kalender</b> etter hvert. Med faste tider kan kunder booke innenfor dem, og du blokkerer fridager og ferie i Kalender.</p>
         {ORDER.map((d) => {
           const h = hours[String(d)];
           return (

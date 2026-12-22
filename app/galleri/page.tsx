@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { q } from "@/lib/db";
 import { SITE } from "@/lib/site";
+import InstagramFeed from "@/components/InstagramFeed";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Galleri – Beauty by Amelia" };
@@ -34,7 +35,8 @@ export default async function Galleri({ searchParams }: { searchParams: Promise<
               </figure>
             ))}
           </div>
-        ) : <div className="empty">Bildene kommer snart!</div>}
+        ) : !process.env.BEHOLD_FEED_URL ? <div className="empty">Bildene kommer snart!</div> : null}
+        <InstagramFeed />
       </div>
     </section>
   );

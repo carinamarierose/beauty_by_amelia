@@ -44,6 +44,8 @@ export function init(): Promise<void> {
       `CREATE TABLE IF NOT EXISTS images (
         id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, mime TEXT NOT NULL,
         data TEXT NOT NULL, caption TEXT DEFAULT '', sort INTEGER DEFAULT 0, created_at TEXT NOT NULL)`,
+      `CREATE TABLE IF NOT EXISTS openings (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, start_at TEXT NOT NULL, end_at TEXT NOT NULL)`,
       `CREATE INDEX IF NOT EXISTS idx_bookings_start ON bookings(start_at)`,
       `CREATE INDEX IF NOT EXISTS idx_blocks_start ON blocks(start_at)`,
     ]);

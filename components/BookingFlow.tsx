@@ -134,7 +134,7 @@ export default function BookingFlow({ services, today, initial, address }: { ser
               })}
             </div>
             {avail === null && <p className="muted center" style={{ margin: ".8rem 0 0" }}>Henter ledige tider …</p>}
-            {avail && !Object.values(avail).some((v) => v.length) && <p className="muted center" style={{ margin: ".8rem 0 0" }}>Ingen ledige tider denne måneden – prøv neste måned.</p>}
+            {avail && !Object.values(avail).some((v) => v.length) && <p className="muted center" style={{ margin: ".8rem 0 0" }}>Ingen åpne tider denne måneden. Prøv neste måned, eller ta kontakt med Amelia.</p>}
           </div>
           {date && avail?.[date] && (
             <>

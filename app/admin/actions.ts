@@ -18,9 +18,10 @@ const refresh = () => { revalidatePath("/", "layout"); };
 /* ---------- Kalender ---------- */
 export type BookingRow = { id: number; start_at: string; end_at: string; services: string; name: string; phone: string; email: string; note: string; total_price: number; status: string };
 export type BlockRow = { id: number; start_at: string; end_at: string; note: string };
+export type OpeningRow = { id: number; start_at: string; end_at: string };
 export type DayData = {
   hours: { open: string; close: string } | null; step: number;
-  bookings: BookingRow[]; blocks: BlockRow[];
+  bookings: BookingRow[]; blocks: BlockRow[]; openings: OpeningRow[];
 };
 export async function getDay(date: string): Promise<DayData> {
   await requireAdmin();
@@ -31,12 +32,22 @@ export async function getDay(date: string): Promise<DayData> {
     step: Number(s.step) || 30,
     bookings: await q<BookingRow>("SELECT * FROM bookings WHERE status='confirmed' AND start_at < ? AND end_at > ? ORDER BY start_at", [hi, lo]),
     blocks: await q<BlockRow>("SELECT * FROM blocks WHERE start_at < ? AND end_at > ? ORDER BY start_at", [hi, lo]),
+    openings: await q<OpeningRow>("SELECT * FROM openings WHERE start_at < ? AND end_at > ? ORDER BY start_at", [hi, lo]),
   };
 }
 export async function addBlock(startAt: string, endAt: string, note = "") {
   await requireAdmin();
   if (!(startAt < endAt)) throw new Error("Sluttid må være etter starttid");
   await run("INSERT INTO blocks(start_at,end_at,note) VALUES(?,?,?)", [startAt, endAt, note.slice(0, 200)]);
+}
+export async function addOpening(startAt: string, endAt: string) {
+  await requireAdmin();
+  if (!(startAt < endAt)) throw new Error("Sluttid må være etter starttid");
+  await run("INSERT INTO openings(start_at,end_at) VALUES(?,?)", [startAt, endAt]);
+}
+export async function removeOpenings(ids: number[]) {
+  await requireAdmin();
+  for (const id of ids) await run("DELETE FROM openings WHERE id=?", [id]);
 }
 export async function blockDay(date: string) { await addBlock(`${date} 00:00`, `${addDays(date, 1)} 00:00`, "Stengt"); }
 export async function removeBlock(id: number) { await requireAdmin(); await run("DELETE FROM blocks WHERE id=?", [id]); }
@@ -46,6 +57,7 @@ export async function upcoming() {
   const now = nowOslo();
   return {
     bookings: await q<BookingRow>("SELECT * FROM bookings WHERE status='confirmed' AND end_at > ? ORDER BY start_at LIMIT 100", [now]),
+    openings: await q<OpeningRow>("SELECT * FROM openings WHERE end_at > ? ORDER BY start_at LIMIT 400", [now]),
     blocks: await q<BlockRow>("SELECT * FROM blocks WHERE end_at > ? AND (julianday(end_at) - julianday(start_at)) > 0.2 ORDER BY start_at LIMIT 100", [now]),
   };
 }

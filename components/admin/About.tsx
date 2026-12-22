@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { deleteQual, saveAbout, saveQual, uploadImage, deleteImage } from "@/app/admin/actions";
+import { deleteQual, saveAbout, saveQual, uploadImage, deleteImage, setPortrait } from "@/app/admin/actions";
 import { resizeImage } from "./imageUtil";
 import type { Img, Qual } from "./AdminApp";
 
@@ -15,6 +15,7 @@ export default function About({ settings, quals, diplomas }: { settings: Record<
   const [busy, start] = useTransition();
   const [ok, setOk] = useState("");
   const file = useRef<HTMLInputElement>(null);
+  const portrait = useRef<HTMLInputElement>(null);
   const flash = (t: string) => { setOk(t); setTimeout(() => setOk(""), 2500); router.refresh(); };
 
   const onFile = (f?: File) => f && start(async () => {
@@ -26,6 +27,18 @@ export default function About({ settings, quals, diplomas }: { settings: Record<
   return (
     <>
       {ok && <div className="toast">{ok}</div>}
+      <div className="card">
+        <h3>Portrettbilde</h3>
+        <p className="muted" style={{ fontSize: ".92rem" }}>Bildet av deg øverst på «Om meg».</p>
+        <div style={{ display: "flex", gap: "1rem", alignItems: "center", flexWrap: "wrap" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={settings.about_image_id ? `/api/img/${settings.about_image_id}` : "/amelia.jpg"} alt="" style={{ width: 90, height: 110, objectFit: "cover", objectPosition: "22% 20%", borderRadius: 45 }} />
+          <input ref={portrait} type="file" accept="image/*" style={{ display: "none" }}
+            onChange={(e) => { const f = e.target.files?.[0]; if (f) start(async () => { await setPortrait(await resizeImage(f, 1400, 0.86)); flash("Bildet er byttet"); }); }} />
+          <button className="btn small" disabled={busy} onClick={() => portrait.current?.click()}>{busy ? "Laster opp …" : "Bytt bilde"}</button>
+        </div>
+      </div>
+
       <div className="card">
         <h3>Tekst på «Om meg»</h3>
         <p className="muted" style={{ fontSize: ".92rem" }}>Fortell hvem du er. Linjeskift beholdes.</p>

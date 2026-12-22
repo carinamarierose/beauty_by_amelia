@@ -93,13 +93,13 @@ export async function saveQual(f: { id?: number; title: string; place: string; y
 export async function deleteQual(id: number) { await requireAdmin(); await run("DELETE FROM qualifications WHERE id=?", [id]); refresh(); }
 
 /* ---------- Bilder ---------- */
-export async function uploadImage(kind: "gallery" | "diploma", dataUrl: string, caption = ""): Promise<number> {
+export async function uploadImage(kind: "gallery" | "diploma" | "portrait", dataUrl: string, caption = "", category = ""): Promise<number> {
   await requireAdmin();
   const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
   if (!m) throw new Error("Ugyldig bilde");
   if (m[2].length > 4_000_000) throw new Error("Bildet er for stort");
   const mx = await q<{ m: number }>("SELECT COALESCE(MAX(sort),0)+1 m FROM images");
-  const r = await run("INSERT INTO images(kind,mime,data,caption,sort,created_at) VALUES(?,?,?,?,?,?)", [kind, m[1], m[2], caption.slice(0, 200), mx[0].m, nowOslo()]);
+  const r = await run("INSERT INTO images(kind,mime,data,caption,category,sort,created_at) VALUES(?,?,?,?,?,?,?)", [kind, m[1], m[2], caption.slice(0, 200), category.slice(0, 60), mx[0].m, nowOslo()]);
   refresh();
   return Number(r.lastInsertRowid);
 }
@@ -109,7 +109,16 @@ export async function deleteImage(id: number) {
   await run("DELETE FROM images WHERE id=?", [id]);
   refresh();
 }
+export async function setPortrait(dataUrl: string) {
+  await requireAdmin();
+  const old = (await getSettings()).about_image_id;
+  const id = await uploadImage("portrait", dataUrl);
+  await setSetting("about_image_id", String(id));
+  if (old) await run("DELETE FROM images WHERE id=?", [Number(old)]);
+  refresh();
+}
 export async function saveCaption(id: number, caption: string) { await requireAdmin(); await run("UPDATE images SET caption=? WHERE id=?", [caption.slice(0, 200), id]); refresh(); }
+export async function setImageCategory(id: number, category: string) { await requireAdmin(); await run("UPDATE images SET category=? WHERE id=?", [category.slice(0, 60), id]); refresh(); }
 export async function listImages(kind: "gallery" | "diploma") {
   await requireAdmin();
   return q<{ id: number; caption: string }>("SELECT id, caption FROM images WHERE kind=? ORDER BY sort DESC", [kind]);

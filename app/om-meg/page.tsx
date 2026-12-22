@@ -16,7 +16,11 @@ export default async function OmMeg() {
           <span className="eyebrow">Om meg</span>
           <h1>Hei, jeg er <span className="script" style={{ fontSize: "1.3em" }}>Amelia</span></h1>
         </div>
-        <p className="pre" style={{ fontSize: "1.12rem" }}>{s.about_text}</p>
+        <div className="about-top">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="portrait" src={s.about_image_id ? `/api/img/${s.about_image_id}` : "/amelia.jpg"} alt="Amelia" width={440} height={540} />
+          <p className="pre" style={{ fontSize: "1.12rem" }}>{s.about_text}</p>
+        </div>
         <div className="center"><RatingBadge /></div>
 
         {quals.length > 0 && (

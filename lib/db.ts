@@ -19,7 +19,7 @@ const DEFAULT_SETTINGS: Record<string, string> = {
   phone: "",
   email: "",
   about_text:
-    "Hei, jeg heter Amelia! Hos meg skreddersys timen til akkurat deg. Kom inn, sett deg ned – vil du ha en kopp kaffe eller te?\n\nJeg brenner for detaljer, god service og et resultat du blir glad i. (Denne teksten kan du endre selv under «Om meg» i admin.)",
+    "Hei, jeg heter Amelia! Hos meg skreddersys timen til akkurat deg. Kom inn, sett deg ned – vil du ha en kopp kaffe eller te?\n\nJeg brenner for detaljer, god service og et resultat du blir glad i.",
 };
 
 let ready: Promise<void> | null = null;
@@ -47,6 +47,7 @@ export function init(): Promise<void> {
       `CREATE INDEX IF NOT EXISTS idx_bookings_start ON bookings(start_at)`,
       `CREATE INDEX IF NOT EXISTS idx_blocks_start ON blocks(start_at)`,
     ]);
+    try { await db.execute("ALTER TABLE images ADD COLUMN category TEXT DEFAULT ''"); } catch { /* finnes fra før */ }
     for (const [k, v] of Object.entries(DEFAULT_SETTINGS)) {
       await db.execute({ sql: "INSERT OR IGNORE INTO settings(key,value) VALUES(?,?)", args: [k, v] });
     }

@@ -15,7 +15,7 @@ export default async function Admin() {
     getSettings(),
     q("SELECT * FROM qualifications ORDER BY sort"),
     q<{ id: number; caption: string }>("SELECT id, caption FROM images WHERE kind='diploma' ORDER BY sort DESC"),
-    q<{ id: number; caption: string }>("SELECT id, caption FROM images WHERE kind='gallery' ORDER BY sort DESC"),
+    q<{ id: number; caption: string; category: string }>("SELECT id, caption, category FROM images WHERE kind='gallery' ORDER BY sort DESC"),
   ]);
   return (
     <>
@@ -24,7 +24,7 @@ export default async function Admin() {
         <form action={logout}><button className="btn small ghost" style={{ color: "#fff", borderColor: "#ffffff80" }}>Logg ut</button></form>
       </div></div>
       <div className="wrap" style={{ paddingBottom: "4rem" }}>
-        <AdminApp services={services} settings={settings} quals={quals as any} diplomas={diplomas} gallery={gallery} today={todayOslo()} />
+        <AdminApp services={services} settings={settings} quals={quals as any} diplomas={diplomas} gallery={gallery} today={todayOslo()} cats={[...new Set(services.filter((s) => !s.is_product && !/kampanje/i.test(s.category)).map((s) => s.category))]} />
       </div>
     </>
   );

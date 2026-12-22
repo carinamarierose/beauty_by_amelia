@@ -1,5 +1,6 @@
 import { createClient, type InArgs } from "@libsql/client";
 import { SEED_SERVICES, SEED_QUALS } from "./seed";
+import { DETAILS } from "./details";
 import { DEFAULT_HOURS, parseHours, type Hours } from "./hours";
 export { DEFAULT_HOURS, parseHours };
 export type { Hours };
@@ -50,6 +51,8 @@ export function init(): Promise<void> {
       `CREATE INDEX IF NOT EXISTS idx_blocks_start ON blocks(start_at)`,
     ]);
     try { await db.execute("ALTER TABLE images ADD COLUMN category TEXT DEFAULT ''"); } catch { /* finnes fra før */ }
+    let newDetailsCol = false;
+    try { await db.execute("ALTER TABLE services ADD COLUMN details TEXT DEFAULT ''"); newDetailsCol = true; } catch { /* finnes fra før */ }
     for (const [k, v] of Object.entries(DEFAULT_SETTINGS)) {
       await db.execute({ sql: "INSERT OR IGNORE INTO settings(key,value) VALUES(?,?)", args: [k, v] });
     }
@@ -59,6 +62,12 @@ export function init(): Promise<void> {
       await db.batch(SEED_SERVICES.map((s) => ({
         sql: "INSERT INTO services(category,name,description,price,duration,is_product,sort) VALUES(?,?,?,?,?,?,?)",
         args: [s.category, s.name, s.description, s.price, s.duration, s.product ? 1 : 0, i++],
+      })));
+    }
+    if (newDetailsCol) {
+      // Første gang kolonnen finnes: fyll inn standardforklaringene (overskriver aldri senere endringer)
+      await db.batch(Object.entries(DETAILS).map(([name, d]) => ({
+        sql: "UPDATE services SET details=? WHERE name=? AND (details IS NULL OR details='')", args: [d, name],
       })));
     }
     const nq = Number((await db.execute("SELECT COUNT(*) c FROM qualifications")).rows[0].c);
@@ -93,5 +102,5 @@ export async function setSetting(key: string, value: string) {
 
 export type Service = {
   id: number; category: string; name: string; description: string; price: number;
-  duration: number; is_product: number; active: number; sort: number;
+  duration: number; is_product: number; active: number; sort: number; details: string;
 };

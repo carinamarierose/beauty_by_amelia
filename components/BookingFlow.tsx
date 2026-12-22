@@ -5,6 +5,29 @@ import { createBooking, getAvailability } from "@/app/actions";
 import { mndNavn, prettyDate, weekday } from "@/lib/time";
 import { groupBy, kr, mins } from "@/lib/util";
 
+const HINTS: Record<string, string> = {
+  negler: "F.eks. ønsket form, lengde, farge eller design, og om du har gel eller lakk på fra før",
+  oye: "F.eks. ønsket resultat, og om du har allergier, sensitive øyne eller har tatt behandlingen før",
+  fot: "F.eks. hard hud, sprekker eller sensitive føtter, eller om du har gelelakk på tærne fra før",
+  voks: "F.eks. om du har sensitiv hud eller bruker retinol eller syrer, og om du har voksa før",
+  hud: "F.eks. hudtype, allergier eller ting du ønsker å fokusere på",
+  generell: "F.eks. ønsker til behandlingene, allergier eller noe annet Amelia bør vite",
+};
+function hintFor(chosen: Service[]): string {
+  const types = new Set<string>();
+  for (const s of chosen.filter((x) => !x.is_product)) {
+    const c = s.category.toLowerCase(), n = s.name.toLowerCase();
+    if (/negler|hender/.test(c)) types.add("negler");
+    else if (/vipper|bryn|farge/.test(c)) types.add("oye");
+    else if (/fot/.test(c)) types.add("fot");
+    else if (/voks/.test(c)) types.add("voks");
+    else if (/hud/.test(c)) types.add("hud");
+    else if (/vippe|bryn/.test(n)) types.add("oye");
+    else if (/topp til tå/.test(n)) { types.add("negler"); types.add("fot"); }
+    else types.add("generell");
+  }
+  return types.size === 1 ? HINTS[[...types][0]] : HINTS.generell;
+}
 const pad = (n: number) => String(n).padStart(2, "0");
 const lastDay = (y: number, m: number) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
 
@@ -165,7 +188,7 @@ export default function BookingFlow({ services, today, initial, address }: { ser
               <div className="field"><label htmlFor="p">Mobil</label><input id="p" type="tel" required autoComplete="tel" inputMode="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
               <div className="field"><label htmlFor="e">E-post (for bekreftelse)</label><input id="e" type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
             </div>
-            <div className="field"><label htmlFor="m">Melding til Amelia (valgfritt)</label><textarea id="m" placeholder="F.eks. ønsket farge, lengde eller om du har gel på fra før" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} /></div>
+            <div className="field"><label htmlFor="m">Melding til Amelia (valgfritt)</label><textarea id="m" placeholder={hintFor(chosen)} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} /></div>
             <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} />
             <button className="btn rose" disabled={pending} style={{ width: "100%" }}>{pending ? "Booker …" : "Bekreft booking"}</button>
           </form>

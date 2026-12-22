@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import type { Service } from "@/lib/db";
 import { deleteService, saveService } from "@/app/admin/actions";
 
-type Form = { id?: number; category: string; name: string; description: string; price: number; duration: number; is_product: boolean; active: boolean };
-const blank = (cat = ""): Form => ({ category: cat, name: "", description: "", price: 0, duration: 60, is_product: false, active: true });
+type Form = { id?: number; category: string; name: string; description: string; details: string; price: number; duration: number; is_product: boolean; active: boolean };
+const blank = (cat = ""): Form => ({ category: cat, name: "", description: "", details: "", price: 0, duration: 60, is_product: false, active: true });
 
 export default function Services({ services }: { services: Service[] }) {
   const router = useRouter();
@@ -28,7 +28,8 @@ export default function Services({ services }: { services: Service[] }) {
             <div className="field"><label>Pris (kr)</label><input type="number" min={0} value={edit.price} onChange={(e) => setEdit({ ...edit, price: Number(e.target.value) })} /></div>
             <div className="field"><label>Varighet (minutter)</label><input type="number" min={5} step={5} value={edit.duration} onChange={(e) => setEdit({ ...edit, duration: Number(e.target.value) })} /></div>
           </div>
-          <div className="field"><label>Beskrivelse</label><textarea value={edit.description} onChange={(e) => setEdit({ ...edit, description: e.target.value })} /></div>
+          <div className="field"><label>Kort beskrivelse (vises alltid)</label><textarea style={{ minHeight: 70 }} value={edit.description} onChange={(e) => setEdit({ ...edit, description: e.target.value })} /></div>
+          <div className="field"><label>Utdypende forklaring (vises når kunden åpner behandlingen)</label><textarea style={{ minHeight: 160 }} value={edit.details} onChange={(e) => setEdit({ ...edit, details: e.target.value })} /></div>
           <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap", marginBottom: "1rem" }}>
             <label className="switch"><input type="checkbox" checked={edit.active} onChange={(e) => setEdit({ ...edit, active: e.target.checked })} /> Synlig på nettsiden</label>
             <label className="switch"><input type="checkbox" checked={edit.is_product} onChange={(e) => setEdit({ ...edit, is_product: e.target.checked })} /> Produkt (kan bare bookes sammen med en behandling)</label>
@@ -47,7 +48,7 @@ export default function Services({ services }: { services: Service[] }) {
                 <td>{s.name}{!s.active && <span className="tag">Skjult</span>}{s.is_product ? <span className="tag">Produkt</span> : null}</td>
                 <td style={{ whiteSpace: "nowrap" }}>{s.price} kr · {s.duration} min</td>
                 <td style={{ whiteSpace: "nowrap", textAlign: "right" }}>
-                  <button className="btn ghost small" onClick={() => setEdit({ ...s, is_product: !!s.is_product, active: !!s.active })}>Rediger</button>{" "}
+                  <button className="btn ghost small" onClick={() => setEdit({ ...s, details: s.details || "", is_product: !!s.is_product, active: !!s.active })}>Rediger</button>{" "}
                   <button className="btn danger small" disabled={busy} onClick={() => confirm(`Slette «${s.name}»? Dette kan ikke angres. (Du kan heller skjule den.)`) && start(async () => { await deleteService(s.id); router.refresh(); })}>Slett</button>
                 </td>
               </tr>

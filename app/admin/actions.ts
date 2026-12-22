@@ -63,13 +63,13 @@ export async function upcoming() {
 }
 
 /* ---------- Tjenester ---------- */
-export async function saveService(f: { id?: number; category: string; name: string; description: string; price: number; duration: number; is_product: boolean; active: boolean }) {
+export async function saveService(f: { id?: number; category: string; name: string; description: string; details: string; price: number; duration: number; is_product: boolean; active: boolean }) {
   await requireAdmin();
-  const a = [f.category.trim(), f.name.trim(), f.description.trim(), Math.max(0, Math.round(f.price)), Math.max(5, Math.round(f.duration)), f.is_product ? 1 : 0, f.active ? 1 : 0];
-  if (f.id) await run("UPDATE services SET category=?,name=?,description=?,price=?,duration=?,is_product=?,active=? WHERE id=?", [...a, f.id]);
+  const a = [f.category.trim(), f.name.trim(), f.description.trim(), f.details.trim(), Math.max(0, Math.round(f.price)), Math.max(5, Math.round(f.duration)), f.is_product ? 1 : 0, f.active ? 1 : 0];
+  if (f.id) await run("UPDATE services SET category=?,name=?,description=?,details=?,price=?,duration=?,is_product=?,active=? WHERE id=?", [...a, f.id]);
   else {
     const m = await q<{ m: number }>("SELECT COALESCE(MAX(sort),0)+1 m FROM services");
-    await run("INSERT INTO services(category,name,description,price,duration,is_product,active,sort) VALUES(?,?,?,?,?,?,?,?)", [...a, m[0].m]);
+    await run("INSERT INTO services(category,name,description,details,price,duration,is_product,active,sort) VALUES(?,?,?,?,?,?,?,?,?)", [...a, m[0].m]);
   }
   refresh();
 }

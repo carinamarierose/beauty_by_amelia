@@ -49,6 +49,7 @@ export default async function Priser() {
           <span className="eyebrow">Behandlinger</span>
           <h1>Priser</h1>
           <p className="muted">Trykk på en behandling for å lese mer. Alle priser er i norske kroner, og tidene er omtrentlige.</p>
+          <p><Link href="/finn-behandling" className="btn ghost small">Usikker på hva du skal velge? Svar på noen spørsmål</Link></p>
         </div>
         {cats.map(([cat, list]) => (
           <div className="price-cat" id={slug(cat)} key={cat}>

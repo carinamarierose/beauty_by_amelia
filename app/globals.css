@@ -294,3 +294,43 @@ table.list th { font-size: .75rem; letter-spacing: .1em; text-transform: upperca
 .pair-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
 .gtag { position: absolute; left: 10px; bottom: 10px; background: rgba(255,255,255,.92); color: var(--plum-deep); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; padding: .2rem .7rem; border-radius: 99px; }
 .gcell figcaption { padding: .6rem .9rem .8rem; font-size: .88rem; color: var(--muted); line-height: 1.4; }
+
+/* Veiviser: Hva skal jeg bestille? */
+.wiz { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.4rem, 4vw, 2.4rem); box-shadow: var(--shadow); text-align: center; }
+.wiz h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: .3rem 0 1.4rem; }
+.wiz-opts { display: grid; gap: .7rem; text-align: left; }
+.wiz-opts.multi { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 1.4rem; }
+.wiz-opt { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; width: 100%; padding: 1rem 1.2rem; border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg); font: 500 1.05rem var(--sans); color: var(--ink); cursor: pointer; transition: border-color .2s, background .2s, transform .2s; text-align: left; }
+.wiz-opt:hover { border-color: var(--rose); background: var(--blush); transform: translateY(-1px); }
+.wiz-opt small { font-weight: 400; font-size: .86rem; color: var(--muted); }
+.multi .wiz-opt { flex-direction: row; align-items: center; gap: .7rem; }
+.wiz-opt .chk { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--rose); display: grid; place-items: center; color: #fff; font-size: .8rem; flex: none; }
+.wiz-opt.on { background: var(--blush); border-color: var(--rose-deep); }
+.wiz-opt.on .chk { background: var(--rose-deep); border-color: var(--rose-deep); }
+.wiz-back { margin-top: 1.4rem; background: none; border: 0; color: var(--muted); font: 400 .9rem var(--sans); cursor: pointer; }
+.wiz-back:hover { color: var(--rose-deep); }
+.wiz-card { display: grid; grid-template-columns: 1fr auto; gap: 1rem; text-align: left; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); margin-bottom: .7rem; }
+.wiz-card b { display: block; font: 500 1.12rem var(--serif); color: var(--plum-deep); }
+.wiz-card small { display: block; color: var(--muted); font-size: .88rem; line-height: 1.45; margin-top: .2rem; }
+.wiz-card .pr { text-align: right; white-space: nowrap; font: 600 1.15rem var(--serif); color: var(--plum-deep); }
+.wiz-card .pr small { font: 400 .82rem var(--sans); }
+.wiz-link { display: inline-block; margin-top: .4rem; font: 500 .75rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--rose-deep); }
+.wiz-sum { margin: .4rem 0 0; color: var(--plum-deep); }
+.wiz-note { background: var(--lav); border-radius: 12px; padding: .8rem 1rem; margin: 1rem 0 0; font-size: .95rem; }
+.wiz-actions { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; margin-top: 1.4rem; }
+.wiz-more { margin-top: 2rem; }
+.wiz-more h3 { font-size: 1.25rem; margin-bottom: .7rem; }
+.wiz-foot { margin: 1.8rem 0 0; font-size: .9rem; }
+button.wiz-card { width: 100%; font: inherit; color: inherit; cursor: pointer; grid-template-columns: auto 1fr auto; align-items: start; transition: border-color .2s, background .2s; }
+button.wiz-card:hover { border-color: var(--rose); }
+button.wiz-card.on { background: var(--blush); border-color: var(--rose-deep); }
+.wiz-card .chk { width: 22px; height: 22px; margin-top: .15rem; border-radius: 7px; border: 1.5px solid var(--rose); display: grid; place-items: center; color: #fff; font-size: .8rem; }
+.wiz-card.on .chk { background: var(--rose-deep); border-color: var(--rose-deep); }
+.wiz-card .wiz-prod { color: var(--rose-deep); }
+.wiz-total { margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.wiz-kurv { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; align-items: center; margin: -.6rem 0 1.2rem; font-size: .88rem; color: var(--muted); }
+.wiz-chip { border: 1px solid var(--rose); background: var(--blush); color: var(--plum-deep); border-radius: 999px; padding: .25rem .7rem; font: 400 .85rem var(--sans); cursor: pointer; }
+.wiz-chip:hover { background: var(--rose); color: #fff; }
+.wiz-nav { display: flex; justify-content: center; gap: 1.6rem; flex-wrap: wrap; }
+.wiz-nav a.wiz-back { text-decoration: none; display: inline-block; }
+.btn.disabled { opacity: .45; pointer-events: none; }

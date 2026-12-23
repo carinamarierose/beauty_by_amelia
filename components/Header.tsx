@@ -16,6 +16,7 @@ export default function Header() {
         </button>
         <nav className={`nav ${open ? "open" : ""}`}>
           <Link href="/priser" onClick={close}>Priser</Link>
+          <Link href="/finn-behandling" onClick={close}>Finn behandling</Link>
           <Link href="/galleri" onClick={close}>Galleri</Link>
           <Link href="/om-meg" onClick={close}>Om meg</Link>
           <Link href="/book" className="btn rose" onClick={close}>Book time</Link>

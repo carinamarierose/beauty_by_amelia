@@ -15,7 +15,7 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ s
         <span className="eyebrow">Bestilling</span>
         <h1>Book time</h1>
       </div>
-      <BookingFlow services={services} today={todayOslo()} initial={Number(sp.service) || null} address={s.address} />
+      <BookingFlow services={services} today={todayOslo()} initial={(sp.service || "").split(",").map(Number).filter(Boolean)} address={s.address} />
     </section>
   );
 }

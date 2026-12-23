@@ -42,6 +42,7 @@ export default async function Home() {
           <div className="cta">
             <Link href="/book" className="btn rose">Book time</Link>
             <Link href="/priser" className="btn ghost">Se priser</Link>
+            <Link href="/finn-behandling" className="btn ghost">Hva skal jeg bestille?</Link>
           </div>
           <RatingBadge />
         </div>

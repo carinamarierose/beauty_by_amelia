@@ -31,9 +31,9 @@ function hintFor(chosen: Service[]): string {
 const pad = (n: number) => String(n).padStart(2, "0");
 const lastDay = (y: number, m: number) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
 
-export default function BookingFlow({ services, today, initial, address }: { services: Service[]; today: string; initial: number | null; address: string }) {
+export default function BookingFlow({ services, today, initial, address }: { services: Service[]; today: string; initial: number[]; address: string }) {
   const [step, setStep] = useState(1);
-  const [sel, setSel] = useState<number[]>(initial && services.some((s) => s.id === initial) ? [initial] : []);
+  const [sel, setSel] = useState<number[]>(initial.filter((id) => services.some((s) => s.id === id && !s.is_product)));
   const [ym, setYm] = useState<[number, number]>([Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 1]);
   const [avail, setAvail] = useState<Record<string, string[]> | null>(null);
   const [date, setDate] = useState<string | null>(null);

@@ -4,6 +4,8 @@ import { groupBy, slug, kr } from "@/lib/util";
 import { SITE } from "@/lib/site";
 import Reviews, { RatingBadge } from "@/components/Reviews";
 import Hours from "@/components/Hours";
+import GalleryGrid from "@/components/GalleryGrid";
+import { getGallery } from "@/lib/gallery";
 
 export const dynamic = "force-dynamic";
 
@@ -17,11 +19,15 @@ const BLURB: Record<string, string> = {
 };
 
 export default async function Home() {
-  const [services, images, s] = await Promise.all([
+  const [services, gallery, s] = await Promise.all([
     q<Service>("SELECT * FROM services WHERE active=1 AND is_product=0 ORDER BY sort"),
-    q<{ id: number; caption: string }>("SELECT id, caption FROM images WHERE kind='gallery' ORDER BY sort DESC LIMIT 6"),
+    getGallery(),
     getSettings(),
   ]);
+  // Utvalg til forsiden: egne opplastinger først, så bilder merket "featured", ellers de første enkeltbildene
+  const singles = gallery.filter((g) => g.src);
+  const picks = [...singles.filter((g) => g.key.startsWith("db")), ...singles.filter((g) => g.featured)];
+  const images = [...new Map([...picks, ...singles].map((g) => [g.key, g])).values()].slice(0, 8);
   const campaign = services.filter((x) => /kampanje/i.test(x.category));
   const cats = groupBy(services.filter((x) => !/kampanje/i.test(x.category)), (x) => x.category);
 
@@ -86,12 +92,7 @@ export default async function Home() {
             <h2>Et lite innblikk</h2>
           </div>
           {images.length ? (
-            <div className="gallery">
-              {images.map((im) => (
-                <figure key={im.id}>{/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/api/img/${im.id}`} alt={im.caption || "Arbeid fra Beauty by Amelia"} loading="lazy" /></figure>
-              ))}
-            </div>
+            <GalleryGrid items={images} />
           ) : (
             <div className="empty">Bildene kommer snart! Følg meg på Instagram i mellomtiden.</div>
           )}

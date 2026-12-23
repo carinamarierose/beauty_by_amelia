@@ -7,3 +7,5 @@ local.db*
 next-env.d.ts
 .DS_Store
 tsconfig.tsbuildinfo
+bilder/
+bilder_ut/

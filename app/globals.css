@@ -281,3 +281,16 @@ table.list th { font-size: .75rem; letter-spacing: .1em; text-transform: upperca
 .price-item .more p { margin: 0 0 1rem; }
 .price-item .more .btn { margin-top: .2rem; }
 .price-row:not(summary) .btn { margin-top: .4rem; }
+
+/* nytt galleri: jevnt rutenett med før/etter over to ruter */
+.ggrid { display: grid; gap: .8rem; grid-template-columns: repeat(2, 1fr); grid-auto-flow: dense; }
+@media (min-width: 700px) { .ggrid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .ggrid { grid-template-columns: repeat(4, 1fr); } }
+.gcell { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.gcell.pair { grid-column: span 2; }
+.gpic { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--lav); }
+.gpic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.gpic:hover img { transform: scale(1.04); }
+.pair-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.gtag { position: absolute; left: 10px; bottom: 10px; background: rgba(255,255,255,.92); color: var(--plum-deep); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; padding: .2rem .7rem; border-radius: 99px; }
+.gcell figcaption { padding: .6rem .9rem .8rem; font-size: .88rem; color: var(--muted); line-height: 1.4; }
